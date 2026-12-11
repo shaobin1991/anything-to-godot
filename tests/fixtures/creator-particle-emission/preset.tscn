@@ -1,0 +1,117 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://creator_particles.gd" id="1"]
+[node name="Preset" type="Node3D"]
+[node name="Particles" type="Node3D" parent="."]
+script=ExtResource("1")
+metadata/creator_source_version="3.4.2"
+metadata/creator_particle_texture="res://white.svg"
+metadata/creator_particle_gravity=Vector3(0,-9.8,0)
+metadata/creator_particle_settings={
+  "playOnAwake": false,
+  "_enabled": true,
+  "loop": false,
+  "duration": 1.0,
+  "simulationSpeed": 1.0,
+  "_capacity": 16,
+  "_simulationSpace": 1,
+  "scaleSpace": 1,
+  "bursts": [],
+  "startSize3D": false,
+  "startRotation3D": false,
+  "renderer": {
+    "_renderMode": 0
+  },
+  "startLifetime": {
+    "mode": 0,
+    "constant": 0.25
+  },
+  "startSpeed": {
+    "mode": 0,
+    "constant": 0
+  },
+  "startDelay": {
+    "mode": 0,
+    "constant": 0
+  },
+  "gravityModifier": {
+    "mode": 0,
+    "constant": 0
+  },
+  "rateOverTime": {
+    "mode": 0,
+    "constant": 0
+  },
+  "rateOverDistance": {
+    "mode": 0,
+    "constant": 0
+  },
+  "startSizeX": {
+    "mode": 0,
+    "constant": 1
+  },
+  "startSizeY": {
+    "mode": 0,
+    "constant": 1
+  },
+  "startSizeZ": {
+    "mode": 0,
+    "constant": 1
+  },
+  "startRotationX": {
+    "mode": 0,
+    "constant": 0
+  },
+  "startRotationY": {
+    "mode": 0,
+    "constant": 0
+  },
+  "startRotationZ": {
+    "mode": 0,
+    "constant": 0
+  },
+  "startColor": {
+    "_mode": 0,
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    }
+  },
+  "_shapeModule": {
+    "_enable": false
+  },
+  "_colorOverLifetimeModule": {
+    "_enable": false
+  },
+  "_sizeOvertimeModule": {
+    "_enable": false
+  },
+  "_velocityOvertimeModule": {
+    "_enable": false
+  },
+  "_rotationOvertimeModule": {
+    "_enable": false
+  },
+  "_textureAnimationModule": {
+    "_enable": false
+  },
+  "_forceOvertimeModule": {
+    "_enable": false
+  },
+  "_limitVelocityOvertimeModule": {
+    "_enable": false
+  },
+  "_trailModule": {
+    "_enable": false
+  }
+}
+metadata/creator_particle_material={
+  "_effectAsset": {
+    "__uuid__": "d1346436-ac96-4271-b863-1f4fdead95b0"
+  },
+  "_techIdx": 0,
+  "_props": [
+    {}
+  ]
+}

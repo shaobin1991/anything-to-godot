@@ -1,0 +1,4 @@
+# Preserve pinned upstream fixture bytes used for source-version verification.
+/samples/cocos2dx-2048/source/** -text
+/samples/cocos2dx-corpus/sources/** -text
+/samples/official-physics/source/** -text

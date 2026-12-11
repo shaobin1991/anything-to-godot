@@ -1,0 +1,2541 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "rate-threshold/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.375
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 4
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "rate-threshold/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.375
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 4
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "rate-threshold/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.375
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 4
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "duration-crossing/0.125",
+      "loop": false,
+      "duration": 0.3,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "duration-crossing/0.07",
+      "loop": false,
+      "duration": 0.3,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "duration-crossing/0.35",
+      "loop": false,
+      "duration": 0.3,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "capacity-before-expiry/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 2,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 16
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "capacity-before-expiry/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 2,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 16
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "capacity-before-expiry/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 2,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 16
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "fractional-burst/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 2.5
+          }
+        }
+      ],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "fractional-burst/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 2.5
+          }
+        }
+      ],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "fractional-burst/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 2.5
+          }
+        }
+      ],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "ranged-burst/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 3,
+            "constantMin": 1,
+            "constantMax": 4
+          }
+        }
+      ],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "ranged-burst/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 3,
+            "constantMin": 1,
+            "constantMax": 4
+          }
+        }
+      ],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ranged-burst/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 3,
+            "constantMin": 1,
+            "constantMax": 4
+          }
+        }
+      ],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "coarse-repeats/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0.05,
+          "_repeatCount": 5,
+          "repeatInterval": 0.1,
+          "count": {
+            "mode": 0,
+            "constant": 2
+          }
+        }
+      ],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "coarse-repeats/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0.05,
+          "_repeatCount": 5,
+          "repeatInterval": 0.1,
+          "count": {
+            "mode": 0,
+            "constant": 2
+          }
+        }
+      ],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "coarse-repeats/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0.05,
+          "_repeatCount": 5,
+          "repeatInterval": 0.1,
+          "count": {
+            "mode": 0,
+            "constant": 2
+          }
+        }
+      ],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "overlap-capacity/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 4,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 3
+          }
+        },
+        {
+          "_time": 0.0625,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 4
+          }
+        }
+      ],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "overlap-capacity/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 4,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 3
+          }
+        },
+        {
+          "_time": 0.0625,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 4
+          }
+        }
+      ],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "overlap-capacity/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 4,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 3
+          }
+        },
+        {
+          "_time": 0.0625,
+          "_repeatCount": 1,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 4
+          }
+        }
+      ],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "burst-count-curve/0.125",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0.25,
+          "_repeatCount": 3,
+          "repeatInterval": 0.25,
+          "count": {
+            "mode": 1,
+            "multiplier": 1,
+            "spline": {
+              "_times": [
+                0,
+                0.5,
+                1
+              ],
+              "_values": [
+                {
+                  "value": 2,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                },
+                {
+                  "value": 4,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                },
+                {
+                  "value": 1,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "burst-count-curve/0.07",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0.25,
+          "_repeatCount": 3,
+          "repeatInterval": 0.25,
+          "count": {
+            "mode": 1,
+            "multiplier": 1,
+            "spline": {
+              "_times": [
+                0,
+                0.5,
+                1
+              ],
+              "_values": [
+                {
+                  "value": 2,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                },
+                {
+                  "value": 4,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                },
+                {
+                  "value": 1,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "burst-count-curve/0.35",
+      "loop": false,
+      "duration": 1,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 0
+      },
+      "bursts": [
+        {
+          "_time": 0.25,
+          "_repeatCount": 3,
+          "repeatInterval": 0.25,
+          "count": {
+            "mode": 1,
+            "multiplier": 1,
+            "spline": {
+              "_times": [
+                0,
+                0.5,
+                1
+              ],
+              "_values": [
+                {
+                  "value": 2,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                },
+                {
+                  "value": 4,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                },
+                {
+                  "value": 1,
+                  "interpolationMode": 0,
+                  "tangentWeightMode": 0,
+                  "easingMethod": 0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "loop-lifetime-curve/0.125",
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 1,
+        "multiplier": 1,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.125,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.5,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.25,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "loop-lifetime-curve/0.07",
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 1,
+        "multiplier": 1,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.125,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.5,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.25,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "loop-lifetime-curve/0.35",
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 1,
+        "multiplier": 1,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.125,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.5,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.25,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "loop-rate-curve/0.125",
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 1,
+        "multiplier": 1,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 4,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 10,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 2,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "name": "loop-rate-curve/0.07",
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 1,
+        "multiplier": 1,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 4,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 10,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 2,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "loop-rate-curve/0.35",
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 1,
+        "multiplier": 1,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 4,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 10,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 2,
+              "interpolationMode": 0,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "name": "restart-clear/0.125",
+      "loop": false,
+      "duration": 0.75,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "actions": {
+        "5": "restart",
+        "9": "clear"
+      }
+    },
+    {
+      "name": "restart-clear/0.07",
+      "loop": false,
+      "duration": 0.75,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ],
+      "actions": {
+        "5": "restart",
+        "9": "clear"
+      }
+    },
+    {
+      "name": "restart-clear/0.35",
+      "loop": false,
+      "duration": 0.75,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.25
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ],
+      "actions": {
+        "5": "restart",
+        "9": "clear"
+      }
+    },
+    {
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.5
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "name": "birth-phase-curves/0.125",
+      "birth": {
+        "startSpeed": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": 1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 2,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.5,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        },
+        "startSizeX": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": 0.5,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.25,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        },
+        "startRotationZ": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": -0.25,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.75,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "loop": false,
+      "duration": 0.5,
+      "capacity": 0,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.5
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "name": "zero-capacity/0.125"
+    },
+    {
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.5
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ],
+      "name": "birth-phase-curves/0.07",
+      "birth": {
+        "startSpeed": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": 1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 2,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.5,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        },
+        "startSizeX": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": 0.5,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.25,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        },
+        "startRotationZ": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": -0.25,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.75,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "loop": false,
+      "duration": 0.5,
+      "capacity": 0,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.5
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ],
+      "name": "zero-capacity/0.07"
+    },
+    {
+      "loop": true,
+      "duration": 0.5,
+      "capacity": 16,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.5
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ],
+      "name": "birth-phase-curves/0.35",
+      "birth": {
+        "startSpeed": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": 1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 2,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.5,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        },
+        "startSizeX": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": 0.5,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.25,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        },
+        "startRotationZ": {
+          "mode": 1,
+          "multiplier": 1,
+          "spline": {
+            "_times": [
+              0,
+              0.5,
+              1
+            ],
+            "_values": [
+              {
+                "value": -0.25,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.75,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              },
+              {
+                "value": 0.1,
+                "interpolationMode": 0,
+                "tangentWeightMode": 0,
+                "easingMethod": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "loop": false,
+      "duration": 0.5,
+      "capacity": 0,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.5
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [],
+      "deltas": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ],
+      "name": "zero-capacity/0.35"
+    },
+    {
+      "drive": "director",
+      "loop": false,
+      "duration": 0.5,
+      "capacity": 8,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 60
+      },
+      "bursts": [],
+      "deltas": [
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666
+      ],
+      "name": "director-rate-60hz"
+    },
+    {
+      "drive": "director",
+      "loop": false,
+      "duration": 1,
+      "capacity": 4,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 8
+      },
+      "bursts": [
+        {
+          "_time": 0,
+          "_repeatCount": 2,
+          "repeatInterval": 0.125,
+          "count": {
+            "mode": 0,
+            "constant": 3
+          }
+        },
+        {
+          "_time": 0.25,
+          "_repeatCount": 1,
+          "repeatInterval": 1,
+          "count": {
+            "mode": 0,
+            "constant": 1
+          }
+        }
+      ],
+      "deltas": [
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666
+      ],
+      "name": "director-mixed-bursts"
+    },
+    {
+      "drive": "director",
+      "loop": true,
+      "duration": 0.25,
+      "capacity": 8,
+      "lifetime": {
+        "mode": 0,
+        "constant": 0.125
+      },
+      "rate": {
+        "mode": 0,
+        "constant": 12
+      },
+      "bursts": [],
+      "deltas": [
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666,
+        0.016666666666666666
+      ],
+      "name": "director-loop"
+    }
+  ]
+}

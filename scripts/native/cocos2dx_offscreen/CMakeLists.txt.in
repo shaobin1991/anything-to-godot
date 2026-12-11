@@ -1,0 +1,101 @@
+cmake_minimum_required(VERSION 3.18)
+project(CocosOffscreen)
+if(NOT WIN32)
+    message(FATAL_ERROR "This capture scaffold targets Windows GLFW only")
+endif()
+set(COCOS2DX_ROOT_PATH "@ENGINE@")
+set(CMAKE_MODULE_PATH "${COCOS2DX_ROOT_PATH}/cmake/Modules")
+if("@BUILD_PROFILE@" STREQUAL "legacy-3.16")
+    set(BUILD_CPP_EMPTY_TEST OFF CACHE BOOL "" FORCE)
+    set(BUILD_CPP_TESTS OFF CACHE BOOL "" FORCE)
+    set(BUILD_LUA_LIBS OFF CACHE BOOL "" FORCE)
+    set(BUILD_JS_LIBS OFF CACHE BOOL "" FORCE)
+    # 3.16's finder omits Bullet's win32 debug/release subdirectories.
+    # Keep the bundled physics implementation rather than disabling it.
+    set(LEGACY_BULLET "${COCOS2DX_ROOT_PATH}/external/bullet/prebuilt/win32")
+    foreach(CONFIG debug release)
+        if(NOT EXISTS "${LEGACY_BULLET}/${CONFIG}/libbullet-2015.lib")
+            message(FATAL_ERROR "Missing bundled 3.16 Bullet ${CONFIG} library")
+        endif()
+    endforeach()
+    set(BULLET_LIBRARIES debug "${LEGACY_BULLET}/debug/libbullet-2015.lib"
+        optimized "${LEGACY_BULLET}/release/libbullet-2015.lib"
+        CACHE STRING "Bundled 3.16 Bullet libraries" FORCE)
+    add_subdirectory("${COCOS2DX_ROOT_PATH}" "${CMAKE_CURRENT_BINARY_DIR}/engine")
+else()
+    include(CocosBuildSet)
+    add_subdirectory("${COCOS2DX_ROOT_PATH}/cocos" "${ENGINE_BINARY_PATH}/cocos/core")
+endif()
+# Replace the SDK's modal MessageBox wrapper only in this isolated target.
+set(CAPTURE_CORE_TARGET cocos2d)
+if("@BUILD_PROFILE@" STREQUAL "legacy-3.16")
+    set(CAPTURE_CORE_TARGET cocos2dInternal)
+endif()
+get_target_property(COCOS_CAPTURE_SOURCES ${CAPTURE_CORE_TARGET} SOURCES)
+set(MESSAGE_SOURCES ${COCOS_CAPTURE_SOURCES})
+list(FILTER MESSAGE_SOURCES INCLUDE REGEX "(^|/)CCCommon-win32[.]cpp$")
+list(LENGTH MESSAGE_SOURCES MESSAGE_COUNT)
+if(NOT MESSAGE_COUNT EQUAL 1)
+    message(FATAL_ERROR "Unsupported SDK: cannot isolate its native dialog wrapper")
+endif()
+list(REMOVE_ITEM COCOS_CAPTURE_SOURCES ${MESSAGE_SOURCES})
+list(APPEND COCOS_CAPTURE_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/no_dialogs.cpp")
+set_property(TARGET ${CAPTURE_CORE_TARGET} PROPERTY SOURCES "${COCOS_CAPTURE_SOURCES}")
+if("@BUILD_PROFILE@" STREQUAL "legacy-3.16" AND MSVC)
+    # The legacy finder adds both pre-VS2015 and VS2015 variants. The former
+    # reference the removed CRT __iob_func; do not link both ABIs together.
+    foreach(PROPERTY LINK_LIBRARIES INTERFACE_LINK_LIBRARIES)
+        get_target_property(LEGACY_LINKS ${CAPTURE_CORE_TARGET} ${PROPERTY})
+        if(LEGACY_LINKS)
+            list(FILTER LEGACY_LINKS EXCLUDE REGEX "/lib(jpeg|png|tiff|chipmunk)[.]lib$")
+            set_property(TARGET ${CAPTURE_CORE_TARGET} PROPERTY ${PROPERTY} "${LEGACY_LINKS}")
+        endif()
+    endforeach()
+    # The old Windows audio headers use std::function without <functional>.
+    # Supply it only to these translation units; keep SDK files untouched.
+    file(GLOB LEGACY_AUDIO_CPP "${COCOS2DX_ROOT_PATH}/cocos/audio/win32/*.cpp")
+    set_property(SOURCE ${LEGACY_AUDIO_CPP}
+        TARGET_DIRECTORY ${CAPTURE_CORE_TARGET} APPEND PROPERTY COMPILE_OPTIONS /FIfunctional)
+endif()
+file(GLOB_RECURSE GAME_CPP "${CMAKE_CURRENT_SOURCE_DIR}/Classes/*.cpp"
+                          "${CMAKE_CURRENT_SOURCE_DIR}/Classes/*.cc"
+                          "${CMAKE_CURRENT_SOURCE_DIR}/Classes/*.cxx")
+add_executable(CocosOffscreen WIN32 main.cpp ${GAME_CPP})
+target_link_libraries(CocosOffscreen cocos2d)
+target_include_directories(CocosOffscreen PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Classes"
+                                                "${COCOS2DX_ROOT_PATH}")
+if("@BUILD_PROFILE@" STREQUAL "legacy-3.16")
+    target_compile_definitions(CocosOffscreen PRIVATE CC_STATIC _WINDOWS WIN32 _WIN32)
+    target_include_directories(CocosOffscreen PRIVATE "${COCOS2DX_ROOT_PATH}/cocos"
+        "${COCOS2DX_ROOT_PATH}/external" "${COCOS2DX_ROOT_PATH}/external/glfw3/include/win32"
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/gles/include/OGLES")
+else()
+    setup_cocos_app_config(CocosOffscreen)
+endif()
+set_target_properties(CocosOffscreen PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin")
+foreach(CONFIG DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+    set_target_properties(CocosOffscreen PROPERTIES RUNTIME_OUTPUT_DIRECTORY_${CONFIG} "${CMAKE_CURRENT_SOURCE_DIR}/bin")
+endforeach()
+if(NOT "@BUILD_PROFILE@" STREQUAL "legacy-3.16")
+    cocos_copy_target_dll(CocosOffscreen)
+else()
+    # Match the 3.16 Windows application template's runtime dependencies.
+    file(GLOB LEGACY_DLLS
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/gles/prebuilt/glew32.dll"
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/zlib/prebuilt/zlib1.dll"
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/OggDecoder/prebuilt/*.dll"
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/MP3Decoder/prebuilt/*.dll"
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/OpenalSoft/prebuilt/*.dll"
+        "${COCOS2DX_ROOT_PATH}/external/win32-specific/icon/prebuilt/*.dll"
+        "${COCOS2DX_ROOT_PATH}/external/tiff/prebuilt/win32/*.dll")
+    foreach(DLL IN LISTS LEGACY_DLLS)
+        add_custom_command(TARGET CocosOffscreen POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${DLL}" "$<TARGET_FILE_DIR:CocosOffscreen>")
+    endforeach()
+endif()
+# Execution is explicit; building the target alone must never launch a game.
+add_custom_target(capture
+    COMMAND "$<TARGET_FILE:CocosOffscreen>"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/results"
+    DEPENDS CocosOffscreen)

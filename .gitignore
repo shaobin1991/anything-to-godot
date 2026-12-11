@@ -1,0 +1,27 @@
+# Local inputs, outputs, credentials and editor caches.
+/local-inputs/
+/local-outputs/
+/runs/
+/.venv/
+__pycache__/
+*.pyc
+.godot/
+.env
+.env.*
+!.env.example
+*.log
+/.idea/
+/build/
+/dist/
+*.egg-info/
+/.pytest_cache/
+/.ruff_cache/
+
+# Game projects, experiments and execution artifacts are external inputs.
+/samples/
+/artifacts/
+/experiments/
+/validation/
+
+# Agent session memory stays outside the product.
+/.workbuddy/memory/

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "opaque",
+      "texture": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "particle-half-alpha",
+      "texture": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        128
+      ]
+    },
+    {
+      "name": "texture-half-alpha",
+      "texture": [
+        255,
+        255,
+        255,
+        128
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "both-half-alpha",
+      "texture": [
+        255,
+        255,
+        255,
+        128
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        128
+      ]
+    },
+    {
+      "name": "colored",
+      "texture": [
+        210,
+        90,
+        150,
+        180
+      ],
+      "color": [
+        170,
+        230,
+        110,
+        160
+      ]
+    },
+    {
+      "name": "zero-alpha",
+      "texture": [
+        255,
+        100,
+        50,
+        255
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "name": "source-texture",
+      "texture": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "use_original_texture": true
+    },
+    {
+      "name": "source-texture-half-alpha",
+      "texture": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "color": [
+        255,
+        255,
+        255,
+        128
+      ],
+      "use_original_texture": true
+    }
+  ]
+}

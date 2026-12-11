@@ -1,0 +1,54 @@
+name: Offline CLI checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install optional image-verification dependency
+        run: python -m pip install Pillow
+      - run: python -m unittest discover -s tests -v
+      - name: Check tracked repository contents
+        run: python scripts/check_repository.py
+      - name: Check bilingual documentation
+        run: python scripts/check_documentation.py
+      - run: python scripts/dev.py engines --json
+      - name: Install build dependencies
+        run: python -m pip install build wheel "setuptools>=77.0.0"
+      - name: Build and verify preview distributions
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          workspace = Path(os.environ["RUNNER_TEMP"]) / "anything-to-godot-preview"
+          subprocess.run([sys.executable, "scripts/build_preview.py", "--workspace", str(workspace)], check=True)
+          wheel = next((workspace / "dist").glob("*.whl"))
+          subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", str(wheel)], check=True)
+      - run: anything-to-godot engines --json
+      - name: Preserve candidate packages and build receipts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-${{ matrix.os }}-python-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/anything-to-godot-preview/dist/*
+            ${{ runner.temp }}/anything-to-godot-preview/artifacts.json
+            ${{ runner.temp }}/anything-to-godot-preview/build.log
+          if-no-files-found: ignore

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anything to Godot"
+  short_description: "Migrate game code with tools, mappings and checks"
+  default_prompt: "Use $anything-to-godot to migrate the selected source to Godot with available tools, scoped context and behavior checks."

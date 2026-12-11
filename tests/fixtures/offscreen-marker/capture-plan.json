@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scene": "res://Main.tscn",
+  "physics_hz": 60,
+  "width": 960,
+  "height": 640,
+  "observations": {"position": {"path": "Player", "property": "position"}},
+  "samples": [{"steps": 0, "capture": true}, {"steps": 30, "capture": true}]
+}

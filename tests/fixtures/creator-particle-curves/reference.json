@@ -1,0 +1,851 @@
+{
+  "engine": "3.4.2",
+  "cases": [
+    {
+      "name": "0/0,0.5,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 0.25
+        },
+        {
+          "time": 5e-07,
+          "value": 0.25
+        },
+        {
+          "time": 0.25,
+          "value": 0.625
+        },
+        {
+          "time": 0.499998,
+          "value": 0.9999970000000002
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": 0.9999950000000002
+        },
+        {
+          "time": 0.9999995,
+          "value": -0.25
+        },
+        {
+          "time": 1,
+          "value": -0.25
+        },
+        {
+          "time": 1.1,
+          "value": -0.25
+        }
+      ]
+    },
+    {
+      "name": "0/0,0.5,0.5000005,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            0.5000005,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.6,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 0.25
+        },
+        {
+          "time": 5e-07,
+          "value": 0.25
+        },
+        {
+          "time": 0.25,
+          "value": 0.625
+        },
+        {
+          "time": 0.499998,
+          "value": 0.9999970000000002
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": -0.24999699999700004
+        },
+        {
+          "time": 0.9999995,
+          "value": 0.75
+        },
+        {
+          "time": 1,
+          "value": 0.75
+        },
+        {
+          "time": 1.1,
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "name": "0/0,5e-7,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            5e-07,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 0,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 1
+        },
+        {
+          "time": 5e-07,
+          "value": 1
+        },
+        {
+          "time": 0.25,
+          "value": 0.6875004687502344
+        },
+        {
+          "time": 0.499998,
+          "value": 0.3750028125014063
+        },
+        {
+          "time": 0.4999995,
+          "value": 0.3750009375004688
+        },
+        {
+          "time": 0.5,
+          "value": 0.37500031250015636
+        },
+        {
+          "time": 0.5000005,
+          "value": 0.3749996874998439
+        },
+        {
+          "time": 0.500002,
+          "value": 0.3749978124989063
+        },
+        {
+          "time": 0.9999995,
+          "value": -0.25
+        },
+        {
+          "time": 1,
+          "value": -0.25
+        },
+        {
+          "time": 1.1,
+          "value": -0.25
+        }
+      ]
+    },
+    {
+      "name": "1/0,0.5,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 0.25
+        },
+        {
+          "time": 5e-07,
+          "value": 0.25
+        },
+        {
+          "time": 0.25,
+          "value": 0.25
+        },
+        {
+          "time": 0.499998,
+          "value": 0.25
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": 1
+        },
+        {
+          "time": 0.9999995,
+          "value": -0.25
+        },
+        {
+          "time": 1,
+          "value": -0.25
+        },
+        {
+          "time": 1.1,
+          "value": -0.25
+        }
+      ]
+    },
+    {
+      "name": "1/0,0.5,0.5000005,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            0.5000005,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.6,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 0.25
+        },
+        {
+          "time": 5e-07,
+          "value": 0.25
+        },
+        {
+          "time": 0.25,
+          "value": 0.25
+        },
+        {
+          "time": 0.499998,
+          "value": 0.25
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": -0.25
+        },
+        {
+          "time": 0.9999995,
+          "value": 0.75
+        },
+        {
+          "time": 1,
+          "value": 0.75
+        },
+        {
+          "time": 1.1,
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "name": "1/0,5e-7,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            5e-07,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 1,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 1
+        },
+        {
+          "time": 5e-07,
+          "value": 1
+        },
+        {
+          "time": 0.25,
+          "value": 1
+        },
+        {
+          "time": 0.499998,
+          "value": 1
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": 1
+        },
+        {
+          "time": 0.9999995,
+          "value": -0.25
+        },
+        {
+          "time": 1,
+          "value": -0.25
+        },
+        {
+          "time": 1.1,
+          "value": -0.25
+        }
+      ]
+    },
+    {
+      "name": "2/0,0.5,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 0.25
+        },
+        {
+          "time": 5e-07,
+          "value": 0.25
+        },
+        {
+          "time": 0.25,
+          "value": 0.55078125
+        },
+        {
+          "time": 0.499998,
+          "value": 0.9999994999605001
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": 0.9999981249530003
+        },
+        {
+          "time": 0.9999995,
+          "value": -0.25
+        },
+        {
+          "time": 1,
+          "value": -0.25
+        },
+        {
+          "time": 1.1,
+          "value": -0.25
+        }
+      ]
+    },
+    {
+      "name": "2/0,0.5,0.5000005,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            0.5,
+            0.5000005,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.6,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 0.25
+        },
+        {
+          "time": 5e-07,
+          "value": 0.25
+        },
+        {
+          "time": 0.25,
+          "value": 0.55078125
+        },
+        {
+          "time": 0.499998,
+          "value": 0.9999994999605001
+        },
+        {
+          "time": 0.4999995,
+          "value": 1
+        },
+        {
+          "time": 0.5,
+          "value": 1
+        },
+        {
+          "time": 0.5000005,
+          "value": 1
+        },
+        {
+          "time": 0.500002,
+          "value": -0.2500014062156875
+        },
+        {
+          "time": 0.9999995,
+          "value": 0.75
+        },
+        {
+          "time": 1,
+          "value": 0.75
+        },
+        {
+          "time": 1.1,
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "name": "2/0,5e-7,1",
+      "configuration": {
+        "mode": 1,
+        "multiplier": 1.25,
+        "spline": {
+          "_times": [
+            0,
+            5e-07,
+            1
+          ],
+          "_values": [
+            {
+              "value": 0.2,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": 0.8,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            },
+            {
+              "value": -0.2,
+              "interpolationMode": 2,
+              "leftTangent": 0.2,
+              "rightTangent": -0.75,
+              "tangentWeightMode": 0,
+              "easingMethod": 0
+            }
+          ]
+        }
+      },
+      "samples": [
+        {
+          "time": -0.1,
+          "value": 0.25
+        },
+        {
+          "time": 0,
+          "value": 1
+        },
+        {
+          "time": 5e-07,
+          "value": 1
+        },
+        {
+          "time": 0.25,
+          "value": 0.6611335068360935
+        },
+        {
+          "time": 0.499998,
+          "value": 0.2265664062551152
+        },
+        {
+          "time": 0.4999995,
+          "value": 0.22656385156353714
+        },
+        {
+          "time": 0.5,
+          "value": 0.2265630000002716
+        },
+        {
+          "time": 0.5000005,
+          "value": 0.22656214843730288
+        },
+        {
+          "time": 0.500002,
+          "value": 0.22655959375017773
+        },
+        {
+          "time": 0.9999995,
+          "value": -0.25
+        },
+        {
+          "time": 1,
+          "value": -0.25
+        },
+        {
+          "time": 1.1,
+          "value": -0.25
+        }
+      ]
+    }
+  ],
+  "scope": "Clamped unweighted scalar curves: exact/near keys and dense keys; no native baked-curve or rendered-animation acceptance",
+  "provenance": {
+    "kind": "synthetic scalar curve inputs and numeric outputs; no game assets",
+    "verified_versions": [
+      "3.3.2",
+      "3.4.2"
+    ],
+    "definition": "https://github.com/cocos/cocos-engine/blob/v3.4.2/cocos/core/curves/curve.ts"
+  }
+}

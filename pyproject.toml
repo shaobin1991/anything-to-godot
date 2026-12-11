@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anything-to-godot"
+dynamic = ["version"]
+description = "Anything to Godot: agent-assisted migration of source game projects to Godot."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES*.md", "licenses/*.txt"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+anything-to-godot = "anything_to_godot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "anything_to_godot.__version__"}
+
+[tool.setuptools.package-data]
+anything_to_godot = ["helpers/*.cs", "helpers/*.txt", "runtime/*.gd", "runtime/*.gdshader", "runtime/*.txt", "runtime/cocos_particles/*", "runtime/services/*"]

@@ -1,0 +1,17 @@
+include LICENSE
+include setup.py
+include THIRD_PARTY_NOTICES*.md
+graft licenses
+include README*.md CONTRIBUTING*.md ROADMAP*.md CHANGELOG*.md
+graft docs
+graft specs
+graft scripts
+graft skills
+graft tests
+graft adapters
+graft frontends
+graft .github
+global-exclude *.py[cod] *.log
+prune build
+prune dist
+prune .venv

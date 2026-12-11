@@ -1,0 +1,59 @@
+#include "capture.h"
+#include <chrono>
+#include <fstream>
+#include <thread>
+@SCENE_INCLUDE@
+
+class CaptureApp : public cocos2d::Application {
+    bool applicationDidFinishLaunching() override { return true; }
+    void applicationDidEnterBackground() override {}
+    void applicationWillEnterForeground() override {}
+};
+
+static cocos2d::Scene* create_scene() {
+@SCENE_BODY@
+}
+
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
+    try {
+        if (std::ifstream("preflight.json") || std::ifstream("initial.png")
+                || std::ifstream("final.png"))
+            throw std::runtime_error("Keep previous results; use a fresh capture directory");
+        CaptureApp app;
+        app.initGLContextAttrs();
+        auto* view = migration_capture::create_view(@WIDTH@, @HEIGHT@);
+        auto* director = cocos2d::Director::getInstance();
+        cocos2d::FileUtils::getInstance()->addSearchPath("../Resources");
+        auto* scene = create_scene();
+        if (!scene) throw std::runtime_error("Scene factory returned null");
+        director->runWithScene(scene);
+        std::vector<std::string> initial_paths = {"initial.png"};
+        if (@FRAMES@ == 0) initial_paths.push_back("final.png");
+        migration_capture::capture_frame(director, view, @WIDTH@, @HEIGHT@, initial_paths);
+        for (int i = 0; i < @FRAMES@; ++i) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(16));
+            if (i == @FRAMES@ - 1)
+                migration_capture::capture_frame(director, view, @WIDTH@, @HEIGHT@, {"final.png"});
+            else director->mainLoop();
+            view->pollEvents();
+            migration_capture::require_hidden(view);
+        }
+        migration_capture::require_hidden(view);
+        int framebuffer_width = 0, framebuffer_height = 0;
+        glfwGetFramebufferSize(view->getWindow(), &framebuffer_width, &framebuffer_height);
+        std::ofstream report("preflight.json");
+        report << "{\"status\":\"captured\",\"visible\":false,\"focused\":false,"
+               << "\"requested_width\":@WIDTH@,\"requested_height\":@HEIGHT@,\"extra_iterations\":@FRAMES@,"
+               << "\"framebuffer_width\":" << framebuffer_width << ",\"framebuffer_height\":" << framebuffer_height << ","
+               << "\"scope\":\"Scene-only real-engine host; replacement application bootstrap; wall-clock deltas\","
+               << "\"engine\":\"" << cocos2d::cocos2dVersion() << "\"}";
+        report.close();
+        if (!report) throw std::runtime_error("Preflight write failed");
+        director->end();
+        director->mainLoop();
+        return 0;
+    } catch (const std::exception& error) {
+        std::ofstream("failure.txt") << error.what();
+        return 1;
+    }
+}

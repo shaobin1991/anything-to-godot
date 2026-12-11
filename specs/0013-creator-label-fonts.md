@@ -1,0 +1,17 @@
+# Optional captured label glyphs and static text
+
+English | [简体中文](0013-creator-label-fonts.zh-CN.md)
+
+Status: implemented bounded label capture and font preparation. Typography outside the supported labels requires separate verification.
+
+`capture_creator_label_fonts.py --web WEB --source PINNED_SOURCE --browser BROWSER --output NEW` captures the six plain single-line system labels of the pinned Creator 3.3.2 tutorial. Validate source hashes first. Query rendered label canvas metadata and use standard Canvas2D to rasterize the original characters and digits 0–9; preserve fractional advances, baseline, canvas/content height, and four static whole-label images. Reject unsupported styles/draw scopes. Record source/build/probe hashes and per-file hashes. Do not copy font binaries or SDK implementations. Rasterized font/asset redistribution rights remain separate; current use is local verification.
+
+`prepare_creator_airplane.py --label-fonts BUNDLE ...` is optional. Omitting it preserves the native system-font path. Validate the bundle version/source identity, basename-only file inventory, hashes, glyph coverage and finite bounded metrics before preparing a new target. Require all six labels to match original node paths, text, size and content height. Copy only bundle assets/metadata into the independent output.
+
+Use native FontFile resources, not a custom text engine. Normalize fractional glyph advances, baseline offsets and glyph dimensions; use source line height independently of raster canvas height. Persist normalized font resources before packing scenes: a reference to the original external .fnt can otherwise reload original integer/imported metrics at runtime. Preserve CLAMP clipping and character wrapping without inserted ellipses. Disable control vertex pixel snapping for this source-fidelity option to retain fractional UI positions.
+
+The tested bitmap backend rounds advances at native font units. Store metrics in 1024 fixed-point units with native fractional fixed-size scaling, preserving the original texture rectangles before changing font cache size. Verify the persisted runtime resources, their real atlas rectangles and visible glyph pixels. Metadata-only font checks cannot establish that glyphs are drawn. For CLAMP, center the full native child text block before clipping it to the source rectangle; centering only fully visible lines changes partially clipped multi-line text. The tested wrap/raster images meet the scoped gates, but do not establish pixel identity or arbitrary text coverage.
+
+Four constant labels use their original whole-text raster in a native TextureRect while keeping the Label/text property. Editing text hides that raster and returns to the captured-glyph font; restoring the original string restores the raster. Dynamic score labels remain native text using the captured digits. New characters require a new capture or the native system-font path. Multiline source assets, styles, rich text, arbitrary scripts/shaping, other platforms/scales and full visual equivalence remain outside this profile.
+
+Verify menu/opening, a declared ten-digit wrapping fixture and a contact-driven game-over scene. This fixture changes only HUD text and is not gameplay-score evidence. Compare actual source/native state and retain the existing image thresholds. Native checks must verify runtime-loaded font metrics, digits, static/dynamic switching, clipping/wrapping and configuration. Missing/mismatched bundle inputs must fail without changing source files or overwriting outputs.

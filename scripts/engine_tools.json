@@ -1,0 +1,26 @@
+{
+  "unity-unidot": {
+    "repository": "V-Sekai/unidot_importer",
+    "revision": "9719eaa2c5ac10c6444800913a06f28934f4dc34",
+    "archive_url": "https://codeload.github.com/V-Sekai/unidot_importer/zip/9719eaa2c5ac10c6444800913a06f28934f4dc34",
+    "archive_prefix": "unidot_importer-9719eaa2c5ac10c6444800913a06f28934f4dc34",
+    "archive_sha256": "7ae919b4c331b3686f54bc5b5954d67b433214e6c2b89d245fe24f7569c587e2",
+    "tree_sha256": "db295409740655046c6cb1e72a657ed7f6f82d1e739cf697cf46183e24990d0a",
+    "license_file": "LICENSE.txt",
+    "license_sha256": "1d88b7a4a484bcdb6820015702e03db390d8753b86da704c34fa1b01bfa7bbd6",
+    "license": "MIT",
+    "files": 46
+  },
+  "unreal-layout": {
+    "repository": "vortechU/UnrealToGodot",
+    "revision": "fb4f8cf1fe1021ae3762762f8ad68f36b0228d3b",
+    "archive_url": "https://codeload.github.com/vortechU/UnrealToGodot/zip/fb4f8cf1fe1021ae3762762f8ad68f36b0228d3b",
+    "archive_prefix": "UnrealToGodot-fb4f8cf1fe1021ae3762762f8ad68f36b0228d3b",
+    "archive_sha256": "78558c86a1023dbf60e4a112b0b96e86d10d7fa6d842506dbbb4035efbc10e8d",
+    "tree_sha256": "7ccd2c6f267484cda21bb1db90971e898041cc8bcbd9f132ed222212f8c5f997",
+    "license_file": "LICENSE",
+    "license_sha256": "76d8c5a0d6050d80587fa8b05715eacb6aac62d7d18cf939f7a0efefa4a634a4",
+    "license": "MIT",
+    "files": 67
+  }
+}

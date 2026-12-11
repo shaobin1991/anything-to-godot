@@ -1,0 +1,15 @@
+# 0038: Verified sample pipeline
+
+English | [简体中文](0038-sample-pipeline.zh-CN.md)
+
+`run-sample cocos2dx-2048 --source SOURCE --output NEW_BUNDLE --workspace OWNED_DIRECTORY --godot EXECUTABLE --cxx EXECUTABLE [--export-web]` executes the existing fixed-source adaptation and its independent logic checks in one command. It does not translate arbitrary C++ or invoke an agent/model. The external profile contract and source hashes from spec 0002 remain mandatory.
+
+Publish a new bundle containing `project/`, `checks/`, optional `web/` and `run-report.json` only after every requested stage passes. Never overwrite output or overlap source, configured validation inputs, product checkout or owned scratch. Use the existing fixed-workspace ownership/lock mechanism, clean scratch on success/failure, and retain the latest report/logs in the workspace. A failed stage returns nonzero and publishes no bundle.
+
+Stages: verify/materialize the prepared profile; extract original movement/predicate bodies into the documented non-rendering Card shim; compile using caller-supplied C++17 GNU-style compiler or configured MSVC `cl`; generate deterministic cases by executing that fresh oracle; import/check Godot headlessly; compare all cases and existing menu/input/persistence/restart checks; reject a deliberately wrong score variant; optionally export an uninstrumented Web Release copy. Tool invocations use argument arrays, bounded timeouts and no shell. Editors/compilers/templates must be independently installed; no downloads or environment repair are performed.
+
+Reports identify the prepared adaptation, source/profile/tool hashes, stage status, compiler/engine identity and comparison scope. Fail on engine script/import errors even with exit zero, malformed/missing result receipts, nonempty validation failures, or an undetected negative control. A Web export records `exported`, not browser-verified. Checks and generated native code retain source notices; the clean project/export exclude test scripts, native binaries and reference cases.
+
+Acceptance: synthetic offline stage failures must preserve inputs/outputs and clean scratch; reject stale receipts, overlapping paths and redirection. A real pinned source run must freshly compile the oracle, pass all 4,028 board cases and the target flow checks, reject the score control and optionally export Web. Run the exported Web separately before claiming player input/render acceptance. Native Cocos event/rendering, arbitrary games, audio, source fonts and device packaging remain outside this command's validation.
+
+Web export additionally requires external profile files `web-font.ttf` (at most 32 MiB) and `WEB_FONT_LICENSE.txt` (at most 1 MiB). Copy and hash them into the clean project, apply the default theme font only in the Web export copy after cold import, and retain its notice beside the export. The editable project keeps its existing native fallback. A font-dependent startup theme must not be enabled before its first import. Missing permission input fails before compilation. Browser glyph coverage and source typography remain separate checks.

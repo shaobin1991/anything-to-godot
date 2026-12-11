@@ -1,0 +1,39 @@
+{
+  "admob": {
+    "source": "https://github.com/poingstudios/godot-admob-plugin",
+    "version": "v5.1.0",
+    "native_template": "4.7.2"
+  },
+  "gamecenter": {
+    "source": "https://github.com/keremvatandas/godot-ios-gamecenter",
+    "version": "v1.0.1"
+  },
+  "archives": [
+    {
+      "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/poing-godot-admob-v5.1.0.zip",
+      "sha256": "8c53ff52719edf6a81cc7d32a9cdaad2d9e11693c85faca25008a1c19355726f"
+    },
+    {
+      "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/android-template-v4.7.2.zip",
+      "sha256": "f7fdf644d50c0e231d8f02ae044057e489d0bcafcf50e908a4858477e7ee05ee"
+    },
+    {
+      "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/ios-template-v4.7.2.zip",
+      "sha256": "6e7f1c807761f9c0ad45d335ac4c74acd4bba7a31f9e1c7cd16a5220010cce71"
+    },
+    {
+      "url": "https://github.com/keremvatandas/godot-ios-gamecenter/releases/download/v1.0.1/gamecenter-addon.zip",
+      "sha256": "b27db4e3192d6fa07ec33b6af8d109d6ee4dab5a0b4b0895d23dd5f26e50b92f"
+    }
+  ],
+  "local_patches": [
+    {
+      "file": "addons/admob/internal/exporters/base_export_plugin.gd",
+      "change": "Add @static_unload to release editor SDK helper scripts on shutdown"
+    },
+    {
+      "file": "addons/admob/internal/version/plugin_version.gd",
+      "change": "Add @static_unload to release editor SDK helper scripts on shutdown"
+    }
+  ]
+}
