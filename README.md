@@ -72,25 +72,25 @@ Adapt, verify and correct each module, then run complete-flow regressions. See t
 
 ## Playable migration examples
 
-**13 migration examples across six source-engine families:** three for Cocos Creator and two for each other family. Existing local demos have been manually playtested and their visual presentation confirmed to look correct; build and verification scope is recorded in the corresponding guides.
+**13 migration examples across six source-engine families:** three for Cocos Creator and two for each other family. All are [playable online](https://shaobin1991.github.io/anything-to-godot-examples/). The ports have been manually playtested and checked through browser interactions; editable Godot projects and build instructions are in the [examples repository](https://github.com/shaobin1991/anything-to-godot-examples).
 
-| Source engine | Original project |
-| --- | --- |
-| Cocos2d-x | [2048](https://github.com/dzzhyk/2048_Game-Cocos2d-x/tree/136e44d521f836a1f96351e433d275b1ab86c2c8) |
-| Cocos2d-x | [BlockGame](https://github.com/josue-lopes/BlockGame/tree/e380a5ec47de0166d3205cb2b27f9170b63e7297) |
-| Cocos Creator | [FlappyBird](https://github.com/Ade0408/FlappyBird/tree/91653b12158962b61eb8292413dd5b876610869e) |
-| Cocos Creator | [Official airplane tutorial](https://github.com/cocos/cocos-tutorial-airplane/tree/2aa02adc51144327a163356f019a77560eb04460) ([port and verification](docs/validation-inputs.md#creator-airplane)) |
-| Cocos Creator | [Star Catcher](https://github.com/iakud/star-catcher/tree/534c8ce4df87a3fc89ec161f5b2f08f9afa40f8c) |
-| Unity | [TicTacToe](https://github.com/kadzyly/TicTacToe/tree/542ad1a79c2322e113b7c851b15c10b2a1b08d9a) |
-| Unity | [Pong](https://github.com/enessfk/pong-game/tree/908c5313a2943835b16bfc219e9e873904fafaf4) |
-| Unreal Engine | [PingPong](https://github.com/rbmoman/pingpong/tree/b79906391a11bdc1e88078581cae512bdf4cad8f) |
-| Unreal Engine | [Tetris](https://github.com/Marron510/UnrealTetris/tree/65a85b85bdf399382d7b2116fff324dfaae086a3) |
-| LayaAir | [Official snake sample](https://github.com/layabox/LayaAir/blob/cee668349119fd9a94e707c8c12152e84d520da7/src/samples/2d/InputDevice_GluttonousSnake.ts) |
-| LayaAir | [HitMole](https://github.com/victorruan/HitMole/tree/6084c875362f67b6866a636ba2d249617fe72384) |
-| Egret | [Snake](https://github.com/barrychen38/snake/tree/700c8ffdbced02d8e185cdd42168cbc7a85adbbf) |
-| Egret | [Finger Guess](https://github.com/chenyinkai/egret-games/tree/e541ba79f25f8968d8f32c877d0abab5b9810b51/fingerGuess) |
+| Source engine | Original project | Play online |
+| --- | --- | --- |
+| Cocos2d-x | [2048](https://github.com/dzzhyk/2048_Game-Cocos2d-x/tree/136e44d521f836a1f96351e433d275b1ab86c2c8) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/cocos-2048/) |
+| Cocos2d-x | [BlockGame](https://github.com/josue-lopes/BlockGame/tree/e380a5ec47de0166d3205cb2b27f9170b63e7297) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/cocos-blockgame/) |
+| Cocos Creator | [FlappyBird](https://github.com/Ade0408/FlappyBird/tree/91653b12158962b61eb8292413dd5b876610869e) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/creator-flappy/) |
+| Cocos Creator | [Official airplane tutorial](https://github.com/cocos/cocos-tutorial-airplane/tree/2aa02adc51144327a163356f019a77560eb04460) ([port and verification](docs/validation-inputs.md#creator-airplane)) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/creator-airplane/) |
+| Cocos Creator | [Star Catcher](https://github.com/iakud/star-catcher/tree/534c8ce4df87a3fc89ec161f5b2f08f9afa40f8c) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/creator-star-catcher/) |
+| Unity | [TicTacToe](https://github.com/kadzyly/TicTacToe/tree/542ad1a79c2322e113b7c851b15c10b2a1b08d9a) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/unity-tictactoe/) |
+| Unity | [Pong](https://github.com/enessfk/pong-game/tree/908c5313a2943835b16bfc219e9e873904fafaf4) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/unity-pong/) |
+| Unreal Engine | [PingPong](https://github.com/rbmoman/pingpong/tree/b79906391a11bdc1e88078581cae512bdf4cad8f) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/unreal-pong/) |
+| Unreal Engine | [Tetris](https://github.com/Marron510/UnrealTetris/tree/65a85b85bdf399382d7b2116fff324dfaae086a3) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/unreal-tetris/) |
+| LayaAir | [Official snake sample](https://github.com/layabox/LayaAir/blob/cee668349119fd9a94e707c8c12152e84d520da7/src/samples/2d/InputDevice_GluttonousSnake.ts) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/laya-snake/) |
+| LayaAir | [HitMole](https://github.com/victorruan/HitMole/tree/6084c875362f67b6866a636ba2d249617fe72384) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/laya-hitmole/) |
+| Egret | [Snake](https://github.com/barrychen38/snake/tree/700c8ffdbced02d8e185cdd42168cbc7a85adbbf) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/egret-snake/) |
+| Egret | [Finger Guess](https://github.com/chenyinkai/egret-games/tree/e541ba79f25f8968d8f32c877d0abab5b9810b51/fingerGuess) | [Play](https://shaobin1991.github.io/anything-to-godot-examples/egret-finger-guess/) |
 
-**Public Web demos are not deployed.** Table links point to original source projects; ports and Web builds are not bundled with the tool. See [verification scope](docs/validation/showcase-expansion.md), [reproduction requirements](docs/validation-inputs.md) and [asset distribution requirements](docs/examples.md#public-showcase-requirements).
+Original-source links pin upstream revisions. Ports and Web builds are maintained in the separate examples repository, outside the tool package. See [verification scope](docs/validation/showcase-expansion.md), [reproduction requirements](docs/validation-inputs.md) and [asset distribution requirements](docs/examples.md#public-showcase-requirements).
 
 <a id="migration-knowledge"></a>
 <a id="contribute"></a>

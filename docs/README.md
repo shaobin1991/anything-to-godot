@@ -69,7 +69,7 @@ The installable execution entry is [SKILL.md](../skills/anything-to-godot/SKILL.
 | [External validation inputs](validation-inputs.md) | Prepare source revisions and dependencies |
 | [Sample pipeline](sample-pipeline.md) | Prepare, check and export a fixed profile |
 
-Source games, generated projects and raw run evidence are supplied separately. Named acceptance records include [LayaAir Snake](validation/laya-snake.md), [LayaAir multi-scene](validation/laya-hitmole.md) and [BlockGame](validation/cocos2dx-blockgame.md).
+Play the [Web examples](https://shaobin1991.github.io/anything-to-godot-examples/) and find their Godot projects in the [examples repository](https://github.com/shaobin1991/anything-to-godot-examples). Prepare original-source comparison inputs according to each case record. Named acceptance records include [LayaAir Snake](validation/laya-snake.md), [LayaAir multi-scene](validation/laya-hitmole.md) and [BlockGame](validation/cocos2dx-blockgame.md).
 
 <a id="develop-and-contribute"></a>
 

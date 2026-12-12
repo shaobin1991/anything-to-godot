@@ -26,4 +26,4 @@
 
 Web 演示和可下载构建提供可访问的署名／许可页面，并随分发产物提供适用许可全文。按实际许可证履行源码提供等义务。工具自身的 MIT 许可不替代上游条款。发布前核查最终导出文件，包括打包进入的引擎和运行时组件。游戏、导出产物与核查证据保留在产品目录外。
 
-参考来源见[案例集](validation/showcase-expansion.zh-CN.md)。安装包不包含这些游戏的完整目标工程；案例不代表对应引擎已有通用玩法转换器。
+可直接打开[在线试玩合集](https://shaobin1991.github.io/anything-to-godot-examples/)，或从[案例仓库](https://github.com/shaobin1991/anything-to-godot-examples)获取可编辑 Godot 移植工程。原作固定版本及验证范围见[案例集](validation/showcase-expansion.zh-CN.md)。安装包不包含这些游戏的完整目标工程；案例不代表对应引擎已有通用玩法转换器。

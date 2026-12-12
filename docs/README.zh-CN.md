@@ -69,7 +69,7 @@
 | [外部验证输入](validation-inputs.zh-CN.md) | 准备源码版本与依赖 |
 | [参考流水线](sample-pipeline.zh-CN.md) | 准备、检查和导出固定配置 |
 
-源游戏、生成工程与原始运行证据另行提供，不随产品分发。具名案例的验证范围见 [LayaAir Snake](validation/laya-snake.zh-CN.md)、[LayaAir 多场景](validation/laya-hitmole.zh-CN.md)和 [BlockGame](validation/cocos2dx-blockgame.zh-CN.md)。
+可直接[在线试玩](https://shaobin1991.github.io/anything-to-godot-examples/)，Godot 移植工程在[案例仓库](https://github.com/shaobin1991/anything-to-godot-examples)维护。历史原版对照所需的源码和采集输入仍按各案例说明准备。具名案例的验证范围见 [LayaAir Snake](validation/laya-snake.zh-CN.md)、[LayaAir 多场景](validation/laya-hitmole.zh-CN.md)和 [BlockGame](validation/cocos2dx-blockgame.zh-CN.md)。
 
 <a id="develop-and-contribute"></a>
 

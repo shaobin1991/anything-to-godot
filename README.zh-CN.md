@@ -72,25 +72,25 @@ flowchart LR
 
 ## 可玩的移植案例
 
-共 **13 个移植案例，覆盖六类源引擎**：Cocos Creator 三个，其余各两个。已有本地试玩经过人工检查，视觉表现确认正常；各案例的构建与验证范围见对应文档。
+共 **13 个移植案例，覆盖六类源引擎**：Cocos Creator 三个，其余各两个。现已全部部署，可直接[在线试玩](https://shaobin1991.github.io/anything-to-godot-examples/)。案例经过人工试玩及浏览器交互检查，Godot 移植工程与构建流程见[案例仓库](https://github.com/shaobin1991/anything-to-godot-examples)。
 
-| 源引擎 | 原作工程 |
-| --- | --- |
-| Cocos2d-x | [2048](https://github.com/dzzhyk/2048_Game-Cocos2d-x/tree/136e44d521f836a1f96351e433d275b1ab86c2c8) |
-| Cocos2d-x | [BlockGame](https://github.com/josue-lopes/BlockGame/tree/e380a5ec47de0166d3205cb2b27f9170b63e7297) |
-| Cocos Creator | [FlappyBird](https://github.com/Ade0408/FlappyBird/tree/91653b12158962b61eb8292413dd5b876610869e) |
-| Cocos Creator | [官方飞机教程](https://github.com/cocos/cocos-tutorial-airplane/tree/2aa02adc51144327a163356f019a77560eb04460)（[移植与验证](docs/validation-inputs.zh-CN.md#creator-airplane)） |
-| Cocos Creator | [接星星](https://github.com/iakud/star-catcher/tree/534c8ce4df87a3fc89ec161f5b2f08f9afa40f8c) |
-| Unity | [TicTacToe 井字棋](https://github.com/kadzyly/TicTacToe/tree/542ad1a79c2322e113b7c851b15c10b2a1b08d9a) |
-| Unity | [Pong](https://github.com/enessfk/pong-game/tree/908c5313a2943835b16bfc219e9e873904fafaf4) |
-| Unreal Engine | [PingPong](https://github.com/rbmoman/pingpong/tree/b79906391a11bdc1e88078581cae512bdf4cad8f) |
-| Unreal Engine | [俄罗斯方块](https://github.com/Marron510/UnrealTetris/tree/65a85b85bdf399382d7b2116fff324dfaae086a3) |
-| LayaAir | [官方贪吃蛇示例](https://github.com/layabox/LayaAir/blob/cee668349119fd9a94e707c8c12152e84d520da7/src/samples/2d/InputDevice_GluttonousSnake.ts) |
-| LayaAir | [HitMole 打地鼠](https://github.com/victorruan/HitMole/tree/6084c875362f67b6866a636ba2d249617fe72384) |
-| Egret | [贪吃蛇](https://github.com/barrychen38/snake/tree/700c8ffdbced02d8e185cdd42168cbc7a85adbbf) |
-| Egret | [猜拳](https://github.com/chenyinkai/egret-games/tree/e541ba79f25f8968d8f32c877d0abab5b9810b51/fingerGuess) |
+| 源引擎 | 原作工程 | 在线试玩 |
+| --- | --- | --- |
+| Cocos2d-x | [2048](https://github.com/dzzhyk/2048_Game-Cocos2d-x/tree/136e44d521f836a1f96351e433d275b1ab86c2c8) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/cocos-2048/) |
+| Cocos2d-x | [BlockGame](https://github.com/josue-lopes/BlockGame/tree/e380a5ec47de0166d3205cb2b27f9170b63e7297) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/cocos-blockgame/) |
+| Cocos Creator | [FlappyBird](https://github.com/Ade0408/FlappyBird/tree/91653b12158962b61eb8292413dd5b876610869e) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/creator-flappy/) |
+| Cocos Creator | [官方飞机教程](https://github.com/cocos/cocos-tutorial-airplane/tree/2aa02adc51144327a163356f019a77560eb04460)（[移植与验证](docs/validation-inputs.zh-CN.md#creator-airplane)） | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/creator-airplane/) |
+| Cocos Creator | [接星星](https://github.com/iakud/star-catcher/tree/534c8ce4df87a3fc89ec161f5b2f08f9afa40f8c) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/creator-star-catcher/) |
+| Unity | [TicTacToe 井字棋](https://github.com/kadzyly/TicTacToe/tree/542ad1a79c2322e113b7c851b15c10b2a1b08d9a) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/unity-tictactoe/) |
+| Unity | [Pong](https://github.com/enessfk/pong-game/tree/908c5313a2943835b16bfc219e9e873904fafaf4) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/unity-pong/) |
+| Unreal Engine | [PingPong](https://github.com/rbmoman/pingpong/tree/b79906391a11bdc1e88078581cae512bdf4cad8f) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/unreal-pong/) |
+| Unreal Engine | [俄罗斯方块](https://github.com/Marron510/UnrealTetris/tree/65a85b85bdf399382d7b2116fff324dfaae086a3) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/unreal-tetris/) |
+| LayaAir | [官方贪吃蛇示例](https://github.com/layabox/LayaAir/blob/cee668349119fd9a94e707c8c12152e84d520da7/src/samples/2d/InputDevice_GluttonousSnake.ts) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/laya-snake/) |
+| LayaAir | [HitMole 打地鼠](https://github.com/victorruan/HitMole/tree/6084c875362f67b6866a636ba2d249617fe72384) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/laya-hitmole/) |
+| Egret | [贪吃蛇](https://github.com/barrychen38/snake/tree/700c8ffdbced02d8e185cdd42168cbc7a85adbbf) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/egret-snake/) |
+| Egret | [猜拳](https://github.com/chenyinkai/egret-games/tree/e541ba79f25f8968d8f32c877d0abab5b9810b51/fingerGuess) | [试玩](https://shaobin1991.github.io/anything-to-godot-examples/egret-finger-guess/) |
 
-**公开 Web 试玩尚未部署。** 表中链接为原作源码；移植工程和 Web 构建不随工具仓库分发。[验证范围](docs/validation/showcase-expansion.zh-CN.md)、[复现条件](docs/validation-inputs.zh-CN.md)及[素材分发要求](docs/examples.zh-CN.md#public-showcase-requirements)见对应文档。
+表中保留原作固定版本链接；移植工程和 Web 构建由独立案例仓库维护，不随工具安装包分发。[验证范围](docs/validation/showcase-expansion.zh-CN.md)、[复现条件](docs/validation-inputs.zh-CN.md)及[素材分发要求](docs/examples.zh-CN.md#public-showcase-requirements)见对应文档。
 
 <a id="migration-knowledge"></a>
 <a id="contribute"></a>
