@@ -31,6 +31,8 @@
 
 提供源帧时，准备阶段在复制工程前拒绝空帧索引、损坏 ZIP 和重复帧名；执行前重新核对输入身份。索引检查不解码 PNG 像素，也不证明原版与目标已对齐。
 
+重复离屏验证使用 `python scripts/validate_player.py check --project TARGET --editor EDITOR --workspace FIXED_SCRATCH --evidence NEW_EVIDENCE`，预设、尺寸与帧参数沿用 prepare。指定独立的托管临时目录。单次命令依次准备、执行并复核成功结果，随后清除插桩工程、隔离缓存与验证包。摘要、阶段回执、帧和日志保存在临时目录外。result.json 记录执行阶段，summary.json 记录清理结果，缺少摘要表示流程未完成。精简回执无法用于重新检查实体包。需要保留可运行任务时使用下面的人工交接流程。
+
 优先使用 `validate_player.py`，不再自行拼装下面的单步命令。它在固定外部工作目录准备插桩副本、可审阅的 `task.json`、`run.ps1` 入口与 `result.json`：
 
 ```powershell

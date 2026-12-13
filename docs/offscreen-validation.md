@@ -25,6 +25,8 @@ The final source check records `source_preserved=true` only when the current inv
 
 When source frames are supplied, preparation rejects empty frame indexes, malformed ZIPs and ambiguous frame names before copying the project. Input identity is rechecked before execution. Index validation does not decode PNG pixels or establish source/target alignment.
 
+For repeatable offscreen checks, use `python scripts/validate_player.py check --project TARGET --editor EDITOR --workspace FIXED_SCRATCH --evidence NEW_EVIDENCE` with the same preset, dimensions and frame options as prepare. Use a dedicated owned scratch directory. This runs prepare, execute and successful-result inspection before discarding the instrumented project, isolated caches and player. Keep the summary, stage receipts, frames and logs outside scratch. The result file records the execution stage. The summary records cleanup. A missing summary means the cycle did not finish. A compact receipt cannot be used for live re-inspection. Use the manual flow below when the runnable package must survive.
+
 Prefer `validate_player.py` over assembling the individual commands below. It creates a fixed external task workspace, an instrumented copy, a reviewed `task.json`, a `run.ps1` entry and `result.json`:
 
 ```powershell

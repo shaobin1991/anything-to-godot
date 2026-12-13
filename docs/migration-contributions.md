@@ -37,7 +37,11 @@ Definitions or documentation-derived proposals are also welcome: retain `unverif
 
 ### Tools: make fixed steps executable
 
-When an operation has stable steps, clear inputs/outputs and a describable version scope, extend an existing module or extract a standalone tool. Define unsupported inputs, source mappings, failure diagnostics, output ownership and repeat-run/cleanup behavior. Provide minimal synthetic regressions and validation in an actual migration. Leave judgment-dependent work to the agent; do not turn game-specific values or temporary workarounds into general rules.
+Fix the cause in the module responsible for the behavior. Handle one-time cleanup in the affected workspace without adding commands, settings or mandatory checks for other users.
+
+When a task recurs across projects and has stable steps and clear inputs and outputs, extend an existing tool first. Add a command only when users need to run the task independently and it does not fit an existing command.
+
+Document supported versions, unsupported inputs, source mappings, failure diagnostics, output ownership and cleanup between runs. Include a minimal synthetic regression test and verify the tool in an actual migration. Leave decisions that require judgment to the agent.
 
 Update tool fixes, API mappings, adapters and guidance together when their behavior is affected. Maintainers review contributions before incorporating them into shared capabilities. Contributions can progress incrementally; each need not introduce all these elements at once.
 

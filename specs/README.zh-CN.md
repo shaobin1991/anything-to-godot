@@ -91,6 +91,7 @@
 | 0009 | [Creator 教程玩法配置](0009-creator-tutorial-gameplay.zh-CN.md) |
 | 0011 | [Creator 固定帧玩法对照](0011-creator-frame-loop.zh-CN.md) |
 | 0030 | [有序玩法轨迹对照](0030-gameplay-traces.zh-CN.md) |
+| 0048 | [托管导出与临时文件清理](0048-managed-exports.zh-CN.md) |
 | 0038 | [带验证的参考工程流水线](0038-sample-pipeline.zh-CN.md) |
 
 ## 新增或修改规范

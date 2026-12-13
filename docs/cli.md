@@ -27,6 +27,9 @@ Version: `0.1.0`. Use installed `anything-to-godot`, or substitute `python scrip
 | `anything-to-godot inspect-unity --source DIR --unity EXE --scene Assets/Main.unity --output NEW_DIR --workspace DIR` | Inspect selected saved scenes through an installed Unity editor in a disposable copy; repeat --scene, optionally --ui |
 | `anything-to-godot draft-unity-scene --source DIR --context FILE --scene Assets/Main.unity --output NEW_DIR --workspace DIR` | Draft static Sprite scenes from matching native context and source hashes; optionally --camera/--ui, no gameplay translation |
 | `anything-to-godot inspect-unreal --project FILE.uproject --unreal EXE --map /Game/Main --output NEW_DIR --workspace DIR` | Inspect selected maps through an installed Unreal editor in a disposable copy; repeat --map |
+| `anything-to-godot export --project DIR --workspace DIR --editor EXE --platform windows --debug` | Export a Godot project to a [stable path](workspace-cleanup.md#managed-exports) for Windows, Web or Android. Use `--release` instead of `--debug` for release builds |
+| `anything-to-godot clean plan --root DIR --disposable PATH [--protect PATH] --report FILE` | Preview cleanup without deleting files. Repeat `--disposable` and `--protect` for multiple paths |
+| `anything-to-godot clean apply --plan FILE --receipt FILE` | Recheck the reviewed plan, delete unchanged files or directories and write a receipt |
 
 `draft-unity2d` is an alias for `draft-unity-scene`, with identical arguments and behavior. Both produce static Sprite/UI scenes within the documented scope.
 
@@ -40,7 +43,7 @@ Discovery lists core CLI commands. The [external Unity/Unreal asset helper](exte
 
 Core CLI exit codes are 0 for completion, 1 for input/output or execution errors, and 2 for usage errors. Diagnostics use stderr; unknown commands generate no output. Checkout helpers retain their own contracts.
 
-Commands do not call a model. Native inspection requires a supplied editor and executes trusted source imports, package management and editor code in a disposable copy; it does not install editors or guarantee offline execution. `run-sample` explicitly invokes the supplied compiler and Godot headlessly; it does not execute the original Cocos engine. Other core commands do not use the network or launch source engines. Generation uses a new directory, preserves existing output and does not automatically launch the target engine. See [spec 0001](../specs/0001-cli-bootstrap.md), [spec 0002](../specs/0002-cocos2dx-2048-code-mvp.md) and [reference inputs](validation-inputs.md#cocos2dx-2048).
+Commands do not call a model. Native inspection requires a supplied editor and executes trusted source imports, package management and editor code in a disposable copy; it does not install editors or guarantee offline execution. `run-sample` explicitly invokes the supplied compiler and Godot headlessly; it does not execute the original Cocos engine. Other core commands do not use the network or launch source engines. Scene and asset generation require a new directory. `export` runs the supplied Godot editor and can replace an unchanged managed build. See [spec 0001](../specs/0001-cli-bootstrap.md), [spec 0002](../specs/0002-cocos2dx-2048-code-mvp.md) and [reference inputs](validation-inputs.md#cocos2dx-2048).
 
 Native Unity/Unreal inspection and Unity static drafting ship in the wheel. From a source checkout, these tools are also available through `scripts/inspect_unity_context.py`, `scripts/inspect_unreal_context.py` and `scripts/draft_unity_sprites.py`. Inspect only trusted projects; outputs must be new directories, and temporary `work/` contents in the fixed workspace are cleaned automatically.
 

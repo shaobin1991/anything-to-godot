@@ -20,10 +20,10 @@ def _remove_scratch(path):
             time.sleep(min(0.1 * 2 ** attempt, 0.8))
 
 
-def publish_directory(staged, target):
+def publish_directory(staged, target, *, attempts=8):
     """Publish owned staging without replacing an existing target."""
     staged, target = Path(staged), Path(target)
-    for attempt in range(8):
+    for attempt in range(attempts):
         if target.exists() or target.is_symlink():
             raise FileExistsError(f"Publication target already exists: {target}")
         try:
@@ -31,7 +31,7 @@ def publish_directory(staged, target):
             return
         except OSError as error:
             # A scanner may briefly hold a freshly copied directory on Windows.
-            if getattr(error, "winerror", None) not in {5, 32} or attempt == 7:
+            if getattr(error, "winerror", None) not in {5, 32} or attempt + 1 == attempts:
                 raise
             time.sleep(min(0.1 * 2 ** attempt, 0.8))
 

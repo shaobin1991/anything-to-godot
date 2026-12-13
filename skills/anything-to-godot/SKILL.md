@@ -76,6 +76,8 @@ For physics, first check the selected Godot version's native bodies, shapes, que
 
 Keep source inputs read-only and use independent output; never bypass fixed-source hashes or overwrite an existing target to make a command succeed. Preserve source quirks unless a behavior change is requested. Report unsupported behavior and intentional differences.
 
+For routine playable builds use `anything-to-godot export` with one external workspace per game. Keep the same project, platform and configuration path across changes. Report the exact stable entry to the user. Keep capture tasks separate. Report cleanup warnings separately from build failures.
+
 Use a fixed owned scratch workspace for repeated validation and clean generated intermediates after each run. The particle validator provides this lifecycle. Keep final targets and latest evidence outside scratch; never clean user projects or manually edited output to satisfy a fresh-output requirement.
 
 Apply that lifecycle to private probe scripts too: use `validation_workspace()` instead of retaining a full project under every timestamped evidence directory. Keep reports, source/target hashes, captures and useful failure logs outside disposable scratch. For legacy accumulated copies, use the explicit inventory/review/apply helper in `docs/standalone-tools.md#review-disposable-copies`; do not infer deletion permission from a directory name or automatically prune source inputs, SDKs, manual work or evidence.

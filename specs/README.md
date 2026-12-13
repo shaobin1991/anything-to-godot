@@ -79,6 +79,7 @@ For usage, start with the [documentation](../docs/README.md). For release bounda
 | 0009 | [Creator tutorial gameplay profile](0009-creator-tutorial-gameplay.md) |
 | 0011 | [Creator fixed-frame gameplay comparison](0011-creator-frame-loop.md) |
 | 0030 | [Ordered gameplay trace comparison](0030-gameplay-traces.md) |
+| 0048 | [Managed exports and cleanup](0048-managed-exports.md) |
 | 0038 | [Verified sample pipeline](0038-sample-pipeline.md) |
 
 ## Add or change a specification

@@ -1,4 +1,4 @@
-"""Review explicit disposable directories before deleting unchanged contents."""
+"""Review explicit disposable files or directories before deleting unchanged contents."""
 
 import argparse
 import hashlib
@@ -30,6 +30,13 @@ def _inside(root, relative):
 
 
 def _inventory(path):
+    _plain(path)
+    if path.is_file():
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        return {"bytes": path.stat().st_size, "sha256": digest}
+    if not path.is_dir():
+        raise ValueError(f"Expected a regular file or directory: {path}")
     files, directories, size = {}, [], 0
     def unreadable(error):
         raise error
@@ -71,14 +78,12 @@ def create_plan(root, candidates, protected=()):
     targets = []
     for relative in candidates:
         target = _inside(root, relative)
-        if not target.is_dir():
-            raise ValueError(f"Expected disposable directory: {target}")
         _check_protected(target, protected)
         if any(target.is_relative_to(previous) or previous.is_relative_to(target) for previous in targets):
             raise ValueError("Duplicate or overlapping cleanup targets")
         targets.append(target)
     if not targets:
-        raise ValueError("Declare at least one disposable directory")
+        raise ValueError("Declare at least one disposable file or directory")
     return {"schema_version": 1, "status": "planned", "root": str(root),
             "protected": protected,
             "targets": [{"path": p.relative_to(root).as_posix(), **_inventory(p)} for p in targets]}
@@ -92,7 +97,7 @@ def apply_plan(plan, receipt):
     if root.resolve() != root:
         raise ValueError("Cleanup root has changed")
     paths = [item["path"] for item in plan["targets"]]
-    # Validate the entire set before removing the first directory.
+    # Validate the entire set before removing the first target.
     current = create_plan(root, paths, plan["protected"])
     if current != plan:
         raise ValueError("Cleanup contents changed; create and review a new plan")
@@ -109,7 +114,13 @@ def apply_plan(plan, receipt):
             _inside(root, item["path"])
             if _inventory(target) != {k: v for k, v in item.items() if k != "path"}:
                 raise ValueError(f"Cleanup target changed: {target}")
-            shutil.rmtree(target)
+            if "sha256" in item:
+                target.unlink()
+            else:
+                shutil.rmtree(target)
+            if os.path.lexists(target):
+                raise OSError(f"Cleanup target still present: {target}")
+            result["deleted_bytes"] = result.get("deleted_bytes", 0) + item["bytes"]
             result["deleted"].append(item["path"])
             receipt_hash = _write(receipt, result, receipt_hash)
         result["status"] = "completed"
@@ -124,7 +135,7 @@ def apply_plan(plan, receipt):
 def _output_path(path):
     path = Path(os.path.abspath(path))
     for parent in reversed([path, *path.parents]):
-        if parent.exists() or parent.is_symlink():
+        if os.path.lexists(parent):
             _plain(parent)
     return path
 
@@ -155,18 +166,18 @@ def _write(path, value, expected_hash=None):
     return hashlib.sha256(data).hexdigest()
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
     audit = modes.add_parser("plan", help="Inventory only; does not remove files")
     audit.add_argument("--root", required=True)
-    audit.add_argument("--disposable", action="append", required=True, help="Explicit relative directory; repeat for each target")
+    audit.add_argument("--disposable", action="append", required=True, help="Explicit relative file or directory; repeat for each target")
     audit.add_argument("--protect", action="append", default=[])
     audit.add_argument("--report", required=True)
-    apply = modes.add_parser("apply", help="Delete the unchanged directories in a reviewed plan")
+    apply = modes.add_parser("apply", help="Delete the unchanged targets in a reviewed plan")
     apply.add_argument("--plan", required=True)
     apply.add_argument("--receipt", required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.mode == "plan":
             # Always protect this installed implementation/product directory.
@@ -176,7 +187,7 @@ def main():
             protected = [*protected_inputs, output]
             result = create_plan(args.root, args.disposable, protected)
             _write(output, result)
-            print(json.dumps({"status": "planned", "directories": len(result["targets"]), "bytes": sum(t["bytes"] for t in result["targets"])}))
+            print(json.dumps({"status": "planned", "targets": len(result["targets"]), "bytes": sum(t["bytes"] for t in result["targets"])}))
         else:
             plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
             for item in plan["targets"]:

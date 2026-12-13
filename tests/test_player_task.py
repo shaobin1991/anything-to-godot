@@ -28,6 +28,49 @@ class PlayerTaskTests(unittest.TestCase):
     def prepare(self, **kwargs):
         return task.prepare(self.project, self.editor, self.workspace, **kwargs)
 
+    def test_managed_capture_reuses_slot_and_retains_only_evidence(self):
+        for status in ("passed", "failed"):
+            evidence = self.root / status
+
+            def execute(work, *, managed):
+                self.assertTrue(managed)
+                (work / "player/Game.exe").write_bytes(b"temporary")
+                (work / "export.log").write_bytes(b"keep")
+                task.write(work / "result.json", {"status": status})
+                return {"status": status}
+
+            with patch.object(task, "execute", execute), patch.object(
+                    task, "inspect_task", return_value={"status": status}) as inspect:
+                result = task.check(self.workspace, evidence, project=self.project, editor=self.editor)
+            self.assertEqual(inspect.called, status == "passed")
+            self.assertEqual(result["status"], status)
+            self.assertEqual(result["scratch_retention"], "removed")
+            self.assertFalse((self.workspace / "work").exists())
+            self.assertEqual((evidence / "export.log").read_bytes(), b"keep")
+            self.assertFalse((evidence / "player").exists())
+            self.assertFalse((evidence / "project").exists())
+            with self.assertRaises(ValueError):
+                task.check(self.workspace, evidence, project=self.project, editor=self.editor)
+
+    def test_managed_import_failure_distinguishes_cleanup_from_execution(self):
+        from anything_to_godot.helpers import validation_workspace
+        from types import ModuleType
+
+        with patch.dict(sys.modules, {"PIL": ModuleType("PIL")}), patch.object(task, "WINDOWS", True), \
+                patch.object(task.subprocess, "run", return_value=type("Result", (), {"returncode": 1})()):
+            evidence = self.root / "failed"
+            result = task.check(self.workspace, evidence, project=self.project, editor=self.editor)
+            stage = json.loads((evidence / "result.json").read_bytes())
+            self.assertEqual(stage["scratch_retention"], "pending-cleanup")
+            self.assertEqual(result["scratch_retention"], "removed")
+            self.assertEqual(result["status"], "failed")
+            evidence = self.root / "interrupted"
+            with patch.object(validation_workspace, "_remove_scratch", side_effect=PermissionError("busy")):
+                with self.assertRaises(PermissionError):
+                    task.check(self.workspace, evidence, project=self.project, editor=self.editor)
+            self.assertFalse((evidence / "summary.json").exists())
+            self.assertTrue((self.workspace / "work").is_dir())
+
     def test_console_wrapper_tracks_delegated_editor(self):
         wrapper = self.root / "Godot_console.exe"
         wrapper.write_bytes(b"wrapper")
@@ -241,6 +284,7 @@ class PlayerTaskTests(unittest.TestCase):
                 patch.object(task, "WINDOWS", True), patch.object(task.subprocess, "run", side_effect=failed) as run:
             result = task.execute(self.workspace)
             self.assertEqual(result["failed_stage"], "import")
+            self.assertEqual(result["scratch_retention"], "retained-for-review")
             self.assertTrue(result["source_preserved"])
             self.assertEqual(run.call_count, 1)
             with self.assertRaisesRegex(ValueError, "not ready"):

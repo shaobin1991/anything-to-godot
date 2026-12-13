@@ -49,3 +49,22 @@
 不要默认将每份草稿压缩后再删除。可再生中间产物核对后直接删除。只为不可再生内容或明确要求的回退检查点归档，并注明用途、负责人及删除条件；压缩不能替代清理。
 
 旧目录先盘点，用途或所有权不明的文件先保护。[临时副本清理工具](standalone-tools.zh-CN.md#review-disposable-copies)支持显式计划与清单复核，但不判断功能是否完成，也不推断文件是否可丢弃。
+
+<a id="managed-exports"></a>
+
+## 导出与清理示例
+
+以下示例在工具仓库外、与 `Game` 同级的目录执行。每个工程使用独立工作区。同一平台和构建模式下，不同预设或 Windows 架构请使用不同的 `--workspace`。在 Godot 中配置导出预设，自定义预设用 `--preset NAME` 指定。预设名称必须唯一，目标平台须与 `--platform` 一致。以下命令使用可信的 Godot 编辑器，在同一目录更新 Windows 调试版。
+
+```text
+anything-to-godot export --project Game --workspace Game-migration --editor EDITOR --platform windows --debug
+```
+
+启动入口为 `Game-migration/build/windows-debug/Game.exe`。保留同目录下的配套文件。再次导出前关闭游戏。工具会拒绝覆盖来源不明或被修改的构建。如果新版已生效但备份未能清理，先核对警告中的入口和备份目录，再决定如何处理备份。
+
+仅在需要手动清理已确认可丢弃的文件时使用以下命令。目标路径相对于 `--root`。先生成计划，确认其中没有仍需保留的文件，再停止相关写入并执行清理。
+
+```text
+anything-to-godot clean plan --root Game-migration --disposable drafts/preview --protect Game-migration/build --report Game-migration/review.json
+anything-to-godot clean apply --plan Game-migration/review.json --receipt Game-migration/deleted.json
+```

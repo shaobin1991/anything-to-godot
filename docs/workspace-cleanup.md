@@ -39,3 +39,22 @@ This is a build and retention policy, not a claim that every helper supports in-
 Do not zip every draft before deletion. Delete reproducible intermediates directly after verification. Archive only irreplaceable content or an explicitly requested rollback checkpoint, with a purpose, owner and removal trigger. Compression does not replace cleanup.
 
 Inventory legacy directories before deletion; protect files of uncertain ownership. The [disposable-copy helper](standalone-tools.md#review-disposable-copies) supports explicit plans and inventory checks, but does not decide whether work is complete or a file is disposable.
+
+<a id="managed-exports"></a>
+
+## Export and cleanup example
+
+Run these examples outside the tool repository from the parent directory of `Game`. Use a separate workspace for each project. For the same platform and build mode, use a different `--workspace` when switching presets or Windows architectures. Configure an export preset in Godot and use `--preset NAME` for a custom preset. The name must be unique and the target must match `--platform`. This command uses a trusted Godot editor to update a Windows debug build in place.
+
+```text
+anything-to-godot export --project Game --workspace Game-migration --editor EDITOR --platform windows --debug
+```
+
+Launch `Game-migration/build/windows-debug/Game.exe` and keep its companion files together. Close the game before exporting again. The tool refuses to replace unknown or modified builds. If the new build is live but backup cleanup fails, check the entry and backup paths in the warning before deciding what to do with the backup.
+
+Use the following commands only for confirmed disposable files. Specify targets relative to `--root`. Review the plan for files you still need and stop writers before applying it.
+
+```text
+anything-to-godot clean plan --root Game-migration --disposable drafts/preview --protect Game-migration/build --report Game-migration/review.json
+anything-to-godot clean apply --plan Game-migration/review.json --receipt Game-migration/deleted.json
+```

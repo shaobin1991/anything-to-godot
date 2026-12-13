@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -17,6 +18,10 @@ from check_player_capture import inspect as inspect_capture
 from compare_frame_sequences import compare_frames, frame_index
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from anything_to_godot.helpers.cleanup_workspace import _inventory, _output_path
+from anything_to_godot.helpers.validation_workspace import validation_workspace
+
 WINDOWS = os.name == "nt"
 HELPERS = ["scripts/validate_player.py", "scripts/prepare_player_capture.py", "scripts/run_offscreen_windows.py",
            "scripts/check_player_capture.py", "scripts/compare_frame_sequences.py", "scripts/godot/player_capture.gd"]
@@ -151,7 +156,7 @@ def load(workspace):
     return workspace, plan, result
 
 
-def execute(workspace):
+def execute(workspace, *, managed=False):
     workspace, plan, result = load(workspace)
     if result["status"] != "ready":
         raise ValueError("Task is not ready; inspect existing results, never automatically retry a failed command")
@@ -223,7 +228,8 @@ def execute(workspace):
             result["status"] = "failed"
             result.setdefault("failed_stage", "source_verification")
         result.update(finished_utc=datetime.now(timezone.utc).isoformat(), behavior_verified=False,
-                      scope="instrumented-player-capture-preflight", scratch_retention="retained-for-review")
+                      scope="instrumented-player-capture-preflight",
+                      scratch_retention="pending-cleanup" if managed else "retained-for-review")
         write(workspace / "result.json", result)
     return result
 
@@ -248,10 +254,45 @@ def inspect_task(workspace):
     return result
 
 
+def check(workspace, evidence, **options):
+    """Run a disposable instrumented task and retain only compact evidence."""
+    workspace, evidence = _output_path(workspace), _output_path(evidence)
+    inputs = [ROOT, *(Path(options[key]).resolve(strict=True)
+                      for key in ("project", "editor", "template", "source_frames") if options.get(key))]
+    if evidence.exists() or any(evidence.is_relative_to(path) or path.is_relative_to(evidence)
+                                for path in inputs):
+        raise ValueError("Choose a new evidence directory outside inputs")
+    with validation_workspace(workspace, protected=[*inputs, evidence]) as work:
+        task = work / "task"
+        evidence.mkdir(parents=True)
+        try:
+            prepare(workspace=task, **options)
+            result = execute(task, managed=True)
+            if result["status"] == "passed":
+                result = inspect_task(task)
+        finally:
+            # Keep failure diagnostics too. Never archive the project, editor caches or player.
+            for name in ("task.json", "result.json", "import.log", "export.log", "frames",
+                         "preflight.json", "comparison.json", "launch/launch.json", "launch/process.log"):
+                source = _output_path(task / name)
+                if source.exists():
+                    _inventory(source)
+                    dest = evidence / name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    if source.is_dir():
+                        shutil.copytree(source, dest)
+                    else:
+                        shutil.copyfile(source, dest)
+    summary = {"status": result["status"], "evidence": str(evidence), "scratch_retention": "removed",
+               "scope": "Instrumented capture receipt only. Rebuild to repeat live inspection."}
+    write(evidence / "summary.json", summary)
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    create = actions.add_parser("prepare")
+    create = argparse.ArgumentParser(add_help=False)
     for name in ["project", "editor", "workspace"]:
         create.add_argument("--" + name, required=True, type=Path)
     create.add_argument("--preset", default="Windows Desktop")
@@ -259,12 +300,18 @@ def main():
     create.add_argument("--source-frames", type=Path)
     for name, default in [("width", 960), ("height", 640), ("frames", 1), ("warmup", 3), ("timeout", 120)]:
         create.add_argument("--" + name, type=int, default=default)
+    actions.add_parser("prepare", parents=[create])
+    managed = actions.add_parser("check", parents=[create], help="Run once and discard the instrumented build")
+    managed.add_argument("--evidence", required=True, type=Path)
     for name in ["run", "inspect"]:
         actions.add_parser(name).add_argument("--workspace", required=True, type=Path)
     args = vars(parser.parse_args())
     action = args.pop("action")
     try:
-        result = prepare(**args) if action == "prepare" else (execute if action == "run" else inspect_task)(args["workspace"])
+        if action in {"prepare", "check"}:
+            result = (prepare if action == "prepare" else check)(**args)
+        else:
+            result = (execute if action == "run" else inspect_task)(args["workspace"])
         print(json.dumps(result))
         return 0 if result["status"] in {"ready", "passed"} else 1
     except (ValueError, OSError, ImportError) as error:

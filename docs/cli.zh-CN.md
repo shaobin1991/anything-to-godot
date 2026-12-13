@@ -27,6 +27,9 @@
 | `anything-to-godot inspect-unity --source DIR --unity EXE --scene Assets/Main.unity --output NEW_DIR --workspace DIR` | 在一次性副本中通过本地 Unity 提取上下文；可重复 --scene，支持 --ui |
 | `anything-to-godot draft-unity-scene --source DIR --context FILE --scene Assets/Main.unity --output NEW_DIR --workspace DIR` | 使用匹配源码哈希的上下文生成静态 Sprite 场景；支持 --camera、--ui，不转换玩法 |
 | `anything-to-godot inspect-unreal --project FILE.uproject --unreal EXE --map /Game/Main --output NEW_DIR --workspace DIR` | 在一次性副本中通过本地 Unreal 提取选定地图上下文；可重复 --map |
+| `anything-to-godot export --project DIR --workspace DIR --editor EXE --platform windows --debug` | 将 Godot 工程导出到[固定目录](workspace-cleanup.zh-CN.md#managed-exports)。支持 Windows、Web 和 Android，发布构建用 `--release` 替换 `--debug` |
+| `anything-to-godot clean plan --root DIR --disposable PATH [--protect PATH] --report FILE` | 生成清理计划，不删除文件。可重复指定清理目标和保护路径 |
+| `anything-to-godot clean apply --plan FILE --receipt FILE` | 按已审阅的计划复核并删除内容未变的文件或目录，写入清理回执 |
 
 `draft-unity2d` 是 `draft-unity-scene` 的别名，参数和行为相同，均在已说明的范围内生成静态 Sprite／UI 场景。
 
@@ -42,10 +45,8 @@ LayaAir 为 `partial`，`inspection_available=true`，`cli_workflows=["inspect-l
 
 核心 CLI 退出码：0 为完成，1 为输入／输出或执行错误，2 为用法错误。错误诊断写入 stderr；未知命令不生成输出。源码辅助工具遵循各自合约。
 
-命令不调用模型。原生检查命令需要用户提供本地编辑器，并会在一次性副本中执行可信源工程的导入、包管理和编辑器代码；它们不自动安装编辑器，不保证离线。其他核心命令不联网或启动来源引擎。生成命令只写入新目录，不覆盖已有输出，不自动运行目标引擎。见 [spec 0001](../specs/0001-cli-bootstrap.zh-CN.md)、[spec 0002](../specs/0002-cocos2dx-2048-code-mvp.zh-CN.md)及[样例说明](validation-inputs.zh-CN.md#cocos2dx-2048)。
+命令不调用模型。原生检查命令需要用户提供本地编辑器，并会在一次性副本中执行可信源工程的导入、包管理和编辑器代码；它们不自动安装编辑器，不保证离线。其他核心命令不联网或启动来源引擎。场景和资产生成命令只写入新目录。`run-sample` 调用指定的编译器和无界面 Godot，不运行原生 Cocos 引擎。`export` 调用指定的 Godot 编辑器，可替换内容未变的托管构建。见 [spec 0001](../specs/0001-cli-bootstrap.zh-CN.md)、[spec 0002](../specs/0002-cocos2dx-2048-code-mvp.zh-CN.md)及[样例说明](validation-inputs.zh-CN.md#cocos2dx-2048)。
 
 Unity/Unreal 原生检查及 Unity 静态草稿随 wheel 安装。在源码目录中，也可通过 `scripts/inspect_unity_context.py`、`scripts/inspect_unreal_context.py` 和 `scripts/draft_unity_sprites.py` 使用这些工具。原生检查只适用于可信工程；输出目录必须是新目录，固定工作目录的临时 `work/` 会自动清理。
 
 Skill 管理必须选择 `--user`、`--project DIR` 或 `--destination FULL_SKILL_DIR` 之一。安装／更新支持 `--dry-run`。文件状态与运行验证分开记录；JSON 状态、定制保护与退出码见 [skill 管理](agent-skill.zh-CN.md#updates-and-local-changes)。
-
-`run-sample` 显式运行调用者提供的编译器及 headless Godot，不运行原生 Cocos 引擎；这是上述普通生成命令不自动启动目标引擎规则的例外。命令自身仍不调用模型或下载依赖。

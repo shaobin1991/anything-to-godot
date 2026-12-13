@@ -29,6 +29,8 @@ ENGINE_NAMES = {
     "egret": "Egret",
 }
 HELPERS = {
+    "export": "managed_export",
+    "clean": "cleanup_workspace",
     "inspect-unity": "inspect_unity_context",
     "draft-unity-scene": "draft_unity_sprites",
     "draft-unity2d": "draft_unity_sprites",
@@ -117,7 +119,10 @@ def main(argv: list[str] | None = None) -> int:
             operation.add_argument("--dry-run", action="store_true", help="Preview without writing files")
     for command in HELPERS:
         help_text = "Scoped native inspection or static draft; use its --help for arguments."
-        if command == "draft-unity-scene":
+        if command in {"export", "clean"}:
+            help_text = {"export": "Publish a fixed Godot build.",
+                         "clean": "Plan or apply reviewed cleanup."}[command]
+        elif command == "draft-unity-scene":
             help_text = "Draft covered static Unity Sprite/UI scenes; no gameplay or 3D conversion."
         elif command == "draft-unity2d":
             help_text = "Compatibility alias for draft-unity-scene."
